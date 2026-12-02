@@ -45,7 +45,7 @@ If the product or problem is unclear, ask the minimum essential question or infe
 
 **Multi-model mode (use when the `model-panel`, `codex` or `antigravity` skills are installed).** Independent model families catch each other's blind spots and save Claude usage:
 - **Wave B (segments):** run `model-panel` with the framed job; each model proposes segments blind. Merge, dedupe and keep segments only one model found (they are often the overlooked ones).
-- **Wave C (search):** split waves across helpers in parallel — e.g. Antigravity on Demand + Distribution, Claude on Commercial reality — each returning rows in the evidence-ledger format with URLs.
+- **Wave C (search):** use `ask_agy.py --research` (browsing needs it) and split waves across helpers in parallel — e.g. Antigravity on Demand + Distribution, Claude on Commercial reality — each returning rows in the evidence-ledger format with URLs.
 - **Wave E (adversarial):** ask the panel to argue *against* the current leading segment and name the strongest substitute.
 - **Blind scoring check:** give each panel member the same evidence ledger and rubric; where any dimension differs by > 2 points, gather more evidence before finalising.
 - **Rules:** panel output is hypotheses, never evidence. Only sources Claude has opened and verified enter the ledger; Claude owns scores and the verdict. Never send confidential founder data, customer lists or first-party analytics to helpers without explicit approval. Record which helper contributed what in the research log.

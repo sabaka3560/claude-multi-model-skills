@@ -20,7 +20,7 @@ Skip: trivial questions, anything needing this conversation's private context, c
    ```bash
    python "$HOME/.claude/skills/model-panel/scripts/panel.py" --prompt-file brief.md --out panel_out --effort medium
    ```
-   Options: `--helpers codex,antigravity` (default both), `--effort low|medium|high|xhigh`, `--codex-model gpt-6.2-astra`, `--agy-model <id>`, `--workdir <folder>` when they must read files, `--timeout 900`. Results land in `panel_out/codex.md`, `panel_out/antigravity.md`, `panel_out/panel.json`.
+   Options: `--helpers codex,antigravity` (default both), `--effort low|medium|high|xhigh`, `--codex-model gpt-6.2-astra`, `--agy-model <id>`, `--workdir <folder>` when they must read files, `--research` when Antigravity must browse the web (sandboxed auto mode; without it, it cannot browse), `--timeout 900`. Results land in `panel_out/codex.md`, `panel_out/antigravity.md`, `panel_out/panel.json`.
 3. **Form Claude's own view first** (briefly, before reading theirs) to avoid anchoring.
 4. **Synthesise** with this structure:
    - **Agreement:** points all models share. Higher confidence, but shared training data can share errors; still verify anything material.

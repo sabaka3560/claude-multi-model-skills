@@ -31,6 +31,13 @@ SCENARIOS = {
 }
 WIDTH = {"high": 1, "medium": 2, "low": 3}
 
+for _stream in (sys.stdout, sys.stderr):  # Windows consoles default to cp1252; never crash on ₹ or emoji
+    try:
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, ValueError):
+        pass
+
+
 
 def check_weights(w):
     if any(w[d] < 0 for d in DIMS) or abs(sum(w[d] for d in DIMS) - 1) > 1e-9:

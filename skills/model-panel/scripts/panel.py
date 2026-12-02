@@ -18,6 +18,13 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+for _stream in (sys.stdout, sys.stderr):  # Windows consoles default to cp1252; never crash on ₹ or emoji
+    try:
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, ValueError):
+        pass
+
+
 SKILLS = Path(__file__).resolve().parents[2]
 
 
@@ -42,6 +49,10 @@ def ask(helper: str, prompt: str, a) -> dict:
             m = _load("ask_agy", "antigravity/scripts/ask_agy.py")
             if not m:
                 return {"ok": False, "helper": helper, "error": "antigravity skill not installed"}
+            if a.research:  # browsing needs auto mode; sandboxed, in an empty temp folder unless --workdir
+                import tempfile
+                return m.run(prompt, a.workdir or tempfile.mkdtemp(prefix="agy_research_"), "auto", a.effort,
+                             a.agy_model, a.timeout, sandbox=True)
             return m.run(prompt, a.workdir, "plan", a.effort, a.agy_model, a.timeout)
         return {"ok": False, "helper": helper, "error": "unknown helper"}
     except SystemExit as e:  # helper binary missing
@@ -62,6 +73,8 @@ def main():
     ap.add_argument("--agy-model")
     ap.add_argument("--timeout", type=int, default=900)
     ap.add_argument("--out", help="folder for codex.md / antigravity.md / panel.json")
+    ap.add_argument("--research", action="store_true",
+                    help="let Antigravity browse the web (auto mode, sandboxed); default is read-only plan mode")
     a = ap.parse_args()
     prompt = a.prompt if a.prompt else Path(a.prompt_file).read_text(encoding="utf-8")
     helpers = [h.strip() for h in a.helpers.split(",") if h.strip()]

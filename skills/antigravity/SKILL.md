@@ -24,7 +24,8 @@ Antigravity's CLI runs on the user's Google AI plan, not on Claude's. Since the 
 ```bash
 python "$HOME/.claude/skills/antigravity/scripts/ask_agy.py" --prompt-file task.md --workdir "<folder it may read>" --effort medium
 ```
-- `--mode plan` (default) = read-only. `accept-edits` only when the user wants Antigravity to change files, and only inside `--workdir`; review the diff afterwards.
+- **Web research → add `--research`.** It runs `--mode auto` inside agy's sandbox in an empty temp folder. In the default plan mode agy **cannot browse**: it may return nothing or invent plausible URLs. Treat any URL from a non-research run as unverified.
+- `--mode plan` (default) = read-only, no browsing; right for reading local files in `--workdir`. `accept-edits` only when the user wants Antigravity to change files, and only inside `--workdir`; review the diff afterwards.
 - `--effort low` lookups · `medium` research/drafts · `high`/`xhigh` deep synthesis.
 - `--model` optional (`agy models` lists them). `--timeout` seconds (default 900). `--json` for a structured result.
 - Long prompts are passed through a temp file automatically. Run independent tasks in parallel as separate background calls.
