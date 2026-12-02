@@ -1,0 +1,25 @@
+{
+  "_note": "ILLUSTRATIVE scores for the golden walk-through. Not research findings.",
+  "segments": [
+    {"id": "S1", "label": "Statutory-audit teams at year-end (private cos, Tally clients)",
+     "dimensions": {"pain": {"score": 7, "confidence": "medium"}, "access": {"score": 7, "confidence": "medium"},
+                    "speed": {"score": 7, "confidence": "medium"}, "spread": {"score": 5, "confidence": "low"}},
+     "gates": {"product_fit": "pass", "buyer": "pass", "constraints": "pass", "economics": "unknown"}},
+    {"id": "S2", "label": "First-year engagements with an unfamiliar chart of accounts",
+     "dimensions": {"pain": {"score": 8, "confidence": "medium"}, "access": {"score": 5, "confidence": "low"},
+                    "speed": {"score": 7, "confidence": "medium"}, "spread": {"score": 3, "confidence": "low"}},
+     "gates": {"product_fit": "pass", "buyer": "pass", "constraints": "pass", "economics": "unknown"}},
+    {"id": "S3", "label": "Ind AS (Division II) companies audited by mid-size firms",
+     "dimensions": {"pain": {"score": 8, "confidence": "medium"}, "access": {"score": 5, "confidence": "medium"},
+                    "speed": {"score": 5, "confidence": "low"}, "spread": {"score": 5, "confidence": "low"}},
+     "gates": {"product_fit": "fail", "buyer": "pass", "constraints": "pass", "economics": "unknown"}},
+    {"id": "S4", "label": "Multi-entity groups needing consolidation",
+     "dimensions": {"pain": {"score": 8, "confidence": "low"}, "access": {"score": 4, "confidence": "low"},
+                    "speed": {"score": 3, "confidence": "low"}, "spread": {"score": null, "confidence": "unknown"}},
+     "gates": {"product_fit": "fail", "buyer": "pass", "constraints": "unknown", "economics": "unknown"}},
+    {"id": "S5", "label": "Tax-audit clients crossing the statutory-audit threshold",
+     "dimensions": {"pain": {"score": 6, "confidence": "low"}, "access": {"score": 6, "confidence": "low"},
+                    "speed": {"score": 8, "confidence": "medium"}, "spread": {"score": 4, "confidence": "low"}},
+     "gates": {"product_fit": "pass", "buyer": "unknown", "constraints": "pass", "economics": "unknown"}}
+  ]
+}
